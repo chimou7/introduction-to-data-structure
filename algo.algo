@@ -1,0 +1,27 @@
+
+FUNCTION sumof(a,b) : integer
+VAR
+    sum,i,j:integer;
+    a: ARRAY_OF integer[n];
+    b: ARRAY_OF integer[m];
+BEGIN
+    sum:=0;
+    FOR i:=0 to n   DO
+        sum:=sum+a[i];
+        FOR j:=0 to m  DO
+            IF (a[i]==b[j]) THEN
+                sum:=sum-a[i];
+            END_IF
+        END_FOR
+    END_FOR
+    return sum;
+END
+
+ALGORITHM My_Algo
+VAR
+ T1: ARRAY_OF integer[n];
+ T2: ARRAY_OF integer[m];
+ distinct:integer;
+BEGIN
+distinct=sumof(T1,T2)+sumof(T2,T1)
+END
